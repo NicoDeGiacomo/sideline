@@ -1,4 +1,5 @@
-# Xcode
+# Xcode (xcodeproj is generated via `xcodegen generate`)
+Sideline.xcodeproj/
 build/
 DerivedData/
 *.xcodeproj/xcuserdata/

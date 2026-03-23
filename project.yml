@@ -1,0 +1,43 @@
+name: Sideline
+options:
+  bundleIdPrefix: com.ndegiacomo
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  minimumXcodeGenVersion: "2.40"
+
+packages:
+  SidelineCore:
+    path: .
+
+targets:
+  Sideline:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sideline
+    dependencies:
+      - package: SidelineCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ndegiacomo.sideline
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Sideline/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sideline/Sideline.entitlements
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: false
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+  SidelineCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/SidelineCoreTests
+    dependencies:
+      - package: SidelineCore
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
